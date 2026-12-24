@@ -1,0 +1,13 @@
+# LeetDecode privacy notice
+
+When you open LeetDecode on a supported problem, the extension reads problem details locally. On a local cache miss or regeneration it sends the slug, title, difficulty when available, description, examples, constraints and any daily challenge date to LeetDecode. The service can return an existing explanation for identical content. New generations send the problem details to Groq. A local cache hit needs no network request.
+
+The extension targets the description area. It does not request browsing history, account cookies, submissions, discussions or editor contents. Avoid requesting explanations for material you lack permission to share. The extension includes no ads or third-party analytics. The service counts cache hits, shared requests, generations, provider attempts and estimated tokens. Browser-only hits stay local.
+
+Optional feedback sends the problem slug, a signed answer reference, installation ID and a fixed rating to LeetDecode. The service stores the rating, UTC day, problem slug, answer fingerprint and an answer-specific keyed voter identifier for up to 30 days. A new rating replaces the previous one for the same installation and answer. No free-form comments are collected. Feedback never goes to Groq.
+
+Your browser stores the enabled preference, recent explanations and a random installation ID locally. Requests to LeetDecode include this ID for abuse prevention. Settings clears browser answers only. Removing the extension clears its local storage. Copy writes an explanation to your system clipboard only when requested.
+
+The server stores a fingerprint and the validated explanation in SQLite. Answers can contain the problem title, examples, constraints and other source details. Other people requesting identical content can receive those answers. Ordinary entries expire after 30 days without use or earlier on eviction. Daily entries expire at UTC midnight. The server does not save incoming request bodies in the database. Operator-supplied advance snapshots, if used, are managed separately.
+
+For quotas the server stores keyed hashes of the installation ID and network address until daily cleanup. It does not forward those identifiers to Groq. Provider usage is tracked for a rolling 24 hours. Aggregate daily counts are kept for up to 30 days. Cleanup resumes on startup after downtime. Logs include timing, cache outcomes and status. Hosting infrastructure may process network identifiers and access logs. Groq processes the supplied problem under the applicable account terms. Confirm hosting retention and contact information with the operator before using a hosted instance.
